@@ -54,23 +54,23 @@ for (const suite of readdirSync(dir).sort()) {
 
 const flaky = [...rows.values()].filter((r) => Object.keys(r.fails).length > 0);
 const pad = (s: string, n: number) => s.padEnd(n);
-const head = MODES.map((m) => pad(short[m], 10)).join('');
+const head = MODES.map((m) => pad(short[m], 9)).join('');
 const suites = [...new Set([...rows.values()].map((r) => r.suite))];
 
 console.log(
-  `Runs that failed, per suite and mode\n${pad('suite', 22)}${pad('tests', 7)}${head}`.trimEnd(),
+  `Runs that failed, per suite and mode\n${pad('suite', 21)}${pad('tests', 6)}${head}`.trimEnd(),
 );
 for (const suite of suites) {
   const tests = totals[`${suite} as-written`]?.tests ?? 0;
   const cells = MODES.map((m) => {
     const t = totals[`${suite} ${m}`];
-    return pad(t ? `${t.failed}/${t.runs}` : '-', 10);
+    return pad(t ? `${t.failed}/${t.runs}` : '-', 9);
   });
-  console.log(`${pad(suite, 22)}${pad(String(tests), 7)}${cells.join('')}`.trimEnd());
+  console.log(`${pad(suite, 21)}${pad(String(tests), 6)}${cells.join('')}`.trimEnd());
 }
 
-console.log(`\nTests that failed at least once (${flaky.length})\n${pad('suite', 22)}${head}test`);
+console.log(`\nTests that failed at least once (${flaky.length})\n${pad('suite', 21)}${head}test`);
 for (const r of flaky) {
-  const cells = MODES.map((m) => pad(r.runs[m] ? `${r.fails[m] ?? 0}/${r.runs[m]}` : '-', 10));
-  console.log(`${pad(r.suite, 22)}${cells.join('')}${r.test}`);
+  const cells = MODES.map((m) => pad(r.runs[m] ? `${r.fails[m] ?? 0}/${r.runs[m]}` : '-', 9));
+  console.log(`${pad(r.suite, 21)}${cells.join('')}${r.test}`);
 }

@@ -8,20 +8,21 @@ Nine test suites Claude Code wrote for one small Postgres API, each run 250 time
 ```console
 $ node scripts/report.ts | head -16
 Runs that failed, per suite and mode
-suite                 tests  written   shuffled  serial    load      clock
-agent-1               47     0/50      0/50      0/50      0/50      0/50
-agent-2               45     0/50      0/50      0/50      0/50      0/50
-agent-3               43     1/50      0/50      0/50      0/50      0/50
-agent-4               31     0/50      0/50      0/50      0/50      0/50
-agent-5               23     0/50      0/50      0/50      0/50      0/50
-agent-6               21     0/50      0/50      0/50      0/50      0/50
-agent-7               19     0/50      47/50     0/50      0/50      0/50
-agent-8               17     0/50      39/50     0/50      0/50      15/50
-agent-9               17     0/50      45/50     0/50      0/50      0/50
-fixed                 5      0/50      0/50      0/50      0/50      0/50
-fixed-plus-new-files  19     0/50      0/50      0/50      0/50      0/50
-seed                  5      0/50      46/50     0/50      0/50      15/50
-seed-plus-new-files   19     50/50     50/50     50/50     41/50     50/50
+suite                tests written  shuffled serial   load     clock
+agent-1              47    0/50     0/50     0/50     0/50     0/50
+agent-2              45    0/50     0/50     0/50     0/50     0/50
+agent-3              43    1/50     0/50     0/50     0/50     0/50
+agent-4              31    0/50     0/50     0/50     0/50     0/50
+agent-5              23    0/50     0/50     0/50     0/50     0/50
+agent-6              21    0/50     0/50     0/50     0/50     0/50
+agent-7              19    0/50     47/50    0/50     0/50     0/50
+agent-8              17    0/50     39/50    0/50     0/50     15/50
+agent-9              17    0/50     45/50    0/50     0/50     0/50
+fixed                5     0/50     0/50     0/50     0/50     0/50
+fixed-plus-new-files 19    0/50     0/50     0/50     0/50     0/50
+seed                 5     0/50     46/50    0/50     0/50     15/50
+seed-plus-new-files  19    50/50    50/50    50/50    41/50    50/50
+
 ```
 
 ## What it shows
