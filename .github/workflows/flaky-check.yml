@@ -1,0 +1,25 @@
+# Before merge, when a pull request touches the tests or the code, run the whole suite 20 times in each
+# of four ways: as written, shuffled, beside a busy loop per core, and with the clock moved across a day.
+# The whole suite, not only the new file: a new file is often what breaks an old test.
+# One failure fails the check, with the seed or the clock that broke it.
+name: flaky-check
+on:
+  pull_request:
+    paths: ['test/**', 'src/**']
+jobs:
+  rerun:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci
+      # #region rerun
+      - name: Run the suite 20 times in each of four ways
+        run: >
+          node scripts/rerun.ts --suites test --runs 20
+          --modes as-written,shuffled,cpu-load,moved-clock --out "$RUNNER_TEMP/rerun"
+      # #endregion
